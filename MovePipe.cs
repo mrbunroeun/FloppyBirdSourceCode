@@ -14,6 +14,14 @@ public class MovePipe : MonoBehaviour
     private static float speedTimer;
     private static int lastUpdatedFrame;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ResetPipeSpeed()
+    {
+        currentSpeed = 0f;
+        speedTimer = 0f;
+        lastUpdatedFrame = 0;
+    }
+
     private void Awake()
     {
         if (currentSpeed <= 0f)
