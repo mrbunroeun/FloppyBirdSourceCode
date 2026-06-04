@@ -8,11 +8,11 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
 
     [SerializeField] private GameObject _gameOverCanvas;
-    [SerializeField] private float _speedIncreaseInterval = 3f;
+    [SerializeField] private float _baseSpeed = 0.65f;
+    [SerializeField] private float _speedIncreaseInterval = 5f;
     [SerializeField] private float _speedIncreasePercentage = 0.1f;
-    [SerializeField] private float _maxSpeed = 2f;
+    [SerializeField] private float _maxSpeed = 5f;
 
-    private float _baseSpeed = 0.65f;
     private float _currentSpeed;
     private float _timer = 0f;
 
@@ -29,16 +29,17 @@ public class GameManager : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+        _maxSpeed = Mathf.Max(_maxSpeed, _baseSpeed);
         _currentSpeed = _baseSpeed;
     }
 
     private void Update()
     {
         _timer += Time.deltaTime;
-        if (_timer >= _speedIncreaseInterval && _currentSpeed < _maxSpeed)
+
+        if (_timer >= _speedIncreaseInterval)
         {
-            _currentSpeed = Mathf.Min(_currentSpeed * (1f + _speedIncreasePercentage), _maxSpeed);
-            Debug.Log("Pipe speed increased to: " + _currentSpeed);
+            IncreasePipeSpeed();
             _timer = 0f;
         }
     }
@@ -46,6 +47,18 @@ public class GameManager : MonoBehaviour
     public float GetPipeSpeed()
     {
         return _currentSpeed;
+    }
+
+    public void IncreasePipeSpeed()
+    {
+        if (_currentSpeed >= _maxSpeed)
+        {
+            return;
+        }
+
+        float previousSpeed = _currentSpeed;
+        _currentSpeed = Mathf.Min(_currentSpeed * (1f + _speedIncreasePercentage), _maxSpeed);
+        Debug.Log("Pipe speed increased from " + previousSpeed + " to " + _currentSpeed);
     }
 
     public void GameOver()

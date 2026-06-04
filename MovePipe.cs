@@ -4,17 +4,41 @@ using UnityEngine;
 
 public class MovePipe : MonoBehaviour
 {   
-    [SerializeField] private float _speed = 0.65f;
-    [SerializeField] private float _destroyXPosition = -6f;
+    [SerializeField] private float _startSpeed = 0.65f;
+    [SerializeField] private float _speedIncreaseInterval = 5f;
+    [SerializeField] private float _speedIncreasePercentage = 0.1f;
+    [SerializeField] private float _maxSpeed = 5f;
+    [SerializeField] private float _destroyXPosition = -10f;
+
+    private static float currentSpeed;
+    private static float speedTimer;
+    private static int lastUpdatedFrame;
+
+    private void Awake()
+    {
+        if (currentSpeed <= 0f)
+        {
+            currentSpeed = _startSpeed;
+        }
+    }
 
     private void Update()
     {
-        if (GameManager.instance != null)
+        if (lastUpdatedFrame != Time.frameCount)
         {
-            _speed = GameManager.instance.GetPipeSpeed();
+            speedTimer += Time.deltaTime;
+
+            if (speedTimer >= _speedIncreaseInterval)
+            {
+                currentSpeed = Mathf.Min(currentSpeed * (1f + _speedIncreasePercentage), _maxSpeed);
+                speedTimer = 0f;
+                Debug.Log("Pipe move speed: " + currentSpeed);
+            }
+
+            lastUpdatedFrame = Time.frameCount;
         }
         
-        transform.position += Vector3.left * _speed * Time.deltaTime;
+        transform.position += Vector3.left * currentSpeed * Time.deltaTime;
 
         if (transform.position.x <= _destroyXPosition)
         {

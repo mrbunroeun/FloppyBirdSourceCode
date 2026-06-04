@@ -10,9 +10,6 @@ public class PipeSpawner : MonoBehaviour
 
     private float _timer;
 
-    private int pipesPassed = 0;
-    private int nextMilestone = 10;
-
     private void Start()
     {
         SpawnPipe();
@@ -39,17 +36,5 @@ public class PipeSpawner : MonoBehaviour
 
     public void PipePassed()
     {
-        pipesPassed++;
-
-        if (pipesPassed >= nextMilestone)
-        {
-            // 50% faster
-            _maxTime = Mathf.Max(_maxTime * 0.5f, 0.3f);
-
-            nextMilestone += 10;
-
-            Debug.Log("Pipes Passed: " + pipesPassed);
-            Debug.Log("New Spawn Time: " + _maxTime);
-        }
     }
 }
