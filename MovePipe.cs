@@ -5,20 +5,20 @@ using UnityEngine;
 public class MovePipe : MonoBehaviour
 {   
     [SerializeField] private float _speed = 0.65f;
-    [SerializeField] private float _speedIncreaseInterval = 3f;
-    [SerializeField] private float _speedIncreasePercentage = 0.1f;
-
-    private float _timer = 0f;
+    [SerializeField] private float _destroyXPosition = -6f;
 
     private void Update()
     {
-        _timer += Time.deltaTime;
-        if (_timer >= _speedIncreaseInterval)
+        if (GameManager.instance != null)
         {
-            _speed *= (1f + _speedIncreasePercentage);
-            _timer = 0f;
+            _speed = GameManager.instance.GetPipeSpeed();
         }
         
         transform.position += Vector3.left * _speed * Time.deltaTime;
+
+        if (transform.position.x <= _destroyXPosition)
+        {
+            Destroy(gameObject);
+        }
     }
 }

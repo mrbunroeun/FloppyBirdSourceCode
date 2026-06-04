@@ -34,9 +34,7 @@ public class PipeSpawner : MonoBehaviour
         Vector3 spawnPos = transform.position +
                            new Vector3(0, Random.Range(-_heightRange, _heightRange));
 
-        GameObject pipe = Instantiate(_pipe, spawnPos, Quaternion.identity);
-
-        Destroy(pipe, 10f);
+        Instantiate(_pipe, spawnPos, Quaternion.identity);
     }
 
     public void PipePassed()
